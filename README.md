@@ -1,15 +1,66 @@
 # spring-boot-encrypt-data
 
+[![Java CI with Maven](https://github.com/hendisantika/spring-boot-encrypt-data/actions/workflows/maven.yml/badge.svg)](https://github.com/hendisantika/spring-boot-encrypt-data/actions/workflows/maven.yml)
+![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-brightgreen?logo=springboot)
+![Dependabot](https://img.shields.io/badge/Dependabot-enabled-blue?logo=dependabot)
+
 Encrypt PII ( Personally Identifiable Information ) sensitive data in the database using Spring Boot AttributeConverter
 with direct search capabilities
+
+### Tech Stack
+
+| Component        | Version / Notes                                   |
+|------------------|---------------------------------------------------|
+| Java             | 25 (Temurin / Corretto)                           |
+| Spring Boot      | 4.2.0                                             |
+| Persistence      | Spring Data JPA (Hibernate, `jakarta.persistence`) |
+| Database         | PostgreSQL (default profile) or MySQL             |
+| DB Migration     | Flyway                                            |
+| Test Database    | H2 in-memory (no external DB needed for tests)    |
+| Build Tool       | Maven Wrapper (`./mvnw`)                          |
+
+### Prerequisites
+
+- JDK 25
+- PostgreSQL or MySQL (only to run the application — tests use H2)
+- Docker (optional)
 
 ### Things todo list
 
 1. Clone this repository: `git clone https://github.com/hendisantika/spring-boot-encrypt-data.git`
 2. Navigate to the folder: `cd spring-boot-encrypt-data`
-3. Change your DB Credentials with your own in `application.yml`
-4. Run the application: `mvn clean spring-boot:run`
-5. Import POSTMAN Collection
+3. Change your DB Credentials with your own in `src/main/resources/application.yml`
+   (the active profile is `postgresql`; switch to `mysql` if needed)
+4. Run the application: `./mvnw clean spring-boot:run`
+5. Import POSTMAN Collection: `Spring Boot Encrypt Data.postman_collection.json`
+
+### Build & Test
+
+```shell
+# Build and run all tests (uses in-memory H2, no external DB required)
+./mvnw clean verify
+```
+
+### Run with Docker
+
+```shell
+./mvnw clean package -DskipTests
+docker build -t spring-boot-encrypt-data .
+docker run -p 8080:8080 spring-boot-encrypt-data
+```
+
+> The image is based on `eclipse-temurin:25-jre`. Make sure the database configured in `application.yml` is reachable
+> from the container (e.g. override `SPRING_DATASOURCE_URL`).
+
+### CI/CD & Dependency Updates
+
+- **GitHub Actions** (`.github/workflows/maven.yml`) builds and tests the project on JDK 25 for every push and pull
+  request to `main`, then submits the Maven dependency graph to GitHub.
+- **Dependabot** (`.github/dependabot.yml`) keeps dependencies up to date:
+    - **Maven** — daily, grouped into `spring-boot`, `database`, `maven-plugins` and `minor-and-patch` updates.
+    - **GitHub Actions** — weekly, grouped into a single PR.
+    - **Docker** base image — weekly.
 
 ### Objective
 
