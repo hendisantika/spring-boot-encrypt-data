@@ -1,0 +1,18 @@
+# Test configuration: runs against an in-memory H2 database so the build
+# (and GitHub Actions) does not need an external MySQL/PostgreSQL instance.
+spring:
+  application:
+    name: pii-encrypt-demo-test
+  datasource:
+    url: jdbc:h2:mem:encrypt;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: create-drop
+    show-sql: true
