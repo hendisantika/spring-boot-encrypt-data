@@ -14,7 +14,7 @@
     <name>spring-boot-encrypt-data</name>
     <description>spring-boot-encrypt-data</description>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
     </properties>
     <dependencies>
         <dependency>
